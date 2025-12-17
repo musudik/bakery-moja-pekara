@@ -1,0 +1,1484 @@
+/* ========================================
+   MOJA PEKARA - Panadería Theme
+   Traditional Bakery in Munich
+   ======================================== */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Lato:wght@300;400;500;700&display=swap');
+
+/* CSS Variables - Panadería Color Palette */
+:root {
+    /* Primary Colors */
+    --cream: #F5F1EB;
+    --cream-dark: #EDE8E0;
+    --gold: #C9A86C;
+    --gold-dark: #B8954A;
+    --gold-light: #D4BC8E;
+
+    /* Text Colors */
+    --navy: #1E3A5F;
+    --navy-light: #2C4A6E;
+    --black: #1A1A1A;
+    --gray: #666666;
+    --gray-light: #999999;
+    --white: #FFFFFF;
+
+    /* Typography */
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-body: 'Lato', 'Helvetica Neue', sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-xxl: 5rem;
+    --space-xxxl: 8rem;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-polaroid: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    /* Border Radius */
+    --radius-sm: 3px;
+    --radius-md: 6px;
+    --radius-lg: 12px;
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--black);
+    background-color: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.script-text {
+    font-family: var(--font-script);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    background: none;
+}
+
+/* ========================================
+   NAVIGATION - Panadería Style
+   ======================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: transparent;
+    padding: var(--space-md) var(--space-xl);
+    transition: all var(--transition-medium);
+}
+
+.navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Search icon on left */
+.nav-search {
+    position: absolute;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 1rem;
+    transition: all var(--transition-medium);
+}
+
+.navbar.scrolled .nav-search {
+    border-color: var(--black);
+    color: var(--black);
+}
+
+.nav-search:hover {
+    background-color: var(--gold);
+    color: var(--white);
+}
+
+/* Center navigation with logo */
+.nav-center {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+}
+
+.nav-links-left,
+.nav-links-right {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.nav-links-left a,
+.nav-links-right a {
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: var(--space-xs) 0;
+    position: relative;
+    transition: color var(--transition-fast);
+}
+
+.navbar.scrolled .nav-links-left a,
+.navbar.scrolled .nav-links-right a {
+    color: var(--black);
+}
+
+.nav-links-left a:hover,
+.nav-links-right a:hover,
+.nav-links-left a.active,
+.nav-links-right a.active {
+    color: var(--gold);
+}
+
+/* Logo in center */
+.nav-logo {
+    text-align: center;
+    padding: 0 var(--space-xl);
+}
+
+.nav-logo h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    margin: 0;
+}
+
+.navbar.scrolled .nav-logo h1 {
+    color: var(--black);
+}
+
+.nav-logo span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white);
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.navbar.scrolled .nav-logo span {
+    color: var(--gray);
+}
+
+/* Cart icon on right */
+.nav-cart {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.cart-icon {
+    position: relative;
+    color: var(--white);
+    font-size: 1.25rem;
+    transition: color var(--transition-fast);
+}
+
+.navbar.scrolled .cart-icon {
+    color: var(--black);
+}
+
+.cart-icon:hover {
+    color: var(--gold);
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--gold);
+    color: var(--white);
+    font-size: 0.65rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Language Toggle */
+.lang-toggle {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: var(--space-md);
+}
+
+.lang-toggle button {
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all var(--transition-fast);
+}
+
+.navbar.scrolled .lang-toggle button {
+    color: var(--gray);
+}
+
+.lang-toggle button.active {
+    color: var(--gold);
+}
+
+.lang-toggle button:hover {
+    color: var(--gold);
+}
+
+/* Mobile Menu */
+.nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-sm);
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.nav-hamburger span {
+    display: block;
+    width: 28px;
+    height: 2px;
+    background-color: var(--white);
+    transition: all var(--transition-medium);
+}
+
+.navbar.scrolled .nav-hamburger span {
+    background-color: var(--black);
+}
+
+.nav-hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.nav-hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--cream);
+    z-index: 999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-medium);
+}
+
+.mobile-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu a {
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: color var(--transition-fast);
+}
+
+.mobile-menu a:hover {
+    color: var(--gold);
+}
+
+/* ========================================
+   HERO SECTION - Panadería Style
+   ======================================== */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.3) 0%,
+            rgba(0, 0, 0, 0.4) 50%,
+            rgba(0, 0, 0, 0.5) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--space-lg);
+    max-width: 800px;
+}
+
+/* Wheat decoration */
+.hero-decoration {
+    margin-bottom: var(--space-lg);
+}
+
+.hero-decoration img {
+    width: 60px;
+    height: auto;
+    margin: 0 auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+.hero-decoration svg {
+    width: 60px;
+    height: 40px;
+    fill: var(--white);
+    opacity: 0.9;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--white);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    margin-bottom: var(--space-md);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content .script-text {
+    font-family: var(--font-script);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--white);
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+/* Hero indicators */
+.hero-indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.hero-indicator {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.hero-indicator.active {
+    background-color: var(--white);
+}
+
+.hero-indicator:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Side arrows */
+.hero-arrows {
+    position: absolute;
+    right: 30px;
+    bottom: 40px;
+    z-index: 3;
+}
+
+.hero-arrow {
+    color: var(--white);
+    font-size: 1.5rem;
+    padding: var(--space-sm);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+}
+
+.hero-arrow:hover {
+    opacity: 1;
+}
+
+/* ========================================
+   SECTION STYLES - Panadería
+   ======================================== */
+.section {
+    padding: var(--space-xxxl) var(--space-lg);
+}
+
+.section-cream {
+    background-color: var(--cream);
+}
+
+.section-white {
+    background-color: var(--white);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-xxl);
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    color: var(--navy);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+}
+
+.section-header p {
+    color: var(--gray);
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-weight: 300;
+}
+
+/* ========================================
+   ABOUT SECTION - Two Column Layout
+   ======================================== */
+.about-section {
+    background-color: var(--white);
+    overflow: hidden;
+}
+
+.about-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-xxl);
+    align-items: center;
+}
+
+.about-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--navy);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-lg);
+    line-height: 1.2;
+}
+
+.about-content p {
+    color: var(--gray);
+    margin-bottom: var(--space-md);
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.about-content p .highlight {
+    color: var(--gold);
+}
+
+.btn {
+    display: inline-block;
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all var(--transition-medium);
+}
+
+.btn-dark {
+    background-color: var(--black);
+    color: var(--white);
+    border: 2px solid var(--black);
+}
+
+.btn-dark:hover {
+    background-color: transparent;
+    color: var(--black);
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    color: var(--white);
+    border: 2px solid var(--gold);
+}
+
+.btn-gold:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+/* About Images - Polaroid Style */
+.about-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+}
+
+.about-image-card {
+    position: relative;
+    background: var(--white);
+    padding: 10px;
+    box-shadow: var(--shadow-polaroid);
+    transform: rotate(-2deg);
+    transition: transform var(--transition-medium);
+}
+
+.about-image-card:nth-child(2) {
+    transform: rotate(3deg);
+    margin-top: var(--space-xl);
+}
+
+.about-image-card:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.about-image-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.about-image-card .image-caption {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(30, 58, 95, 0.85);
+    color: var(--white);
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+}
+
+/* ========================================
+   MENU SECTION - Panadería Style
+   ======================================== */
+.menu-section {
+    background-color: var(--cream);
+    position: relative;
+}
+
+/* Decorative circles */
+.menu-section::before {
+    content: '';
+    position: absolute;
+    top: 100px;
+    left: 50px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    opacity: 0.4;
+}
+
+.menu-section::after {
+    content: '';
+    position: absolute;
+    top: 150px;
+    left: 40px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--gold);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Image strip */
+.menu-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xxl);
+}
+
+.menu-image {
+    height: 250px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.menu-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Menu items grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl) var(--space-xxl);
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: var(--space-md);
+}
+
+.menu-item-header {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: var(--space-xs);
+}
+
+.menu-item-name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.menu-item-dots {
+    flex: 1;
+    border-bottom: 1px dotted var(--gray-light);
+    margin: 0 var(--space-md);
+    position: relative;
+    top: -5px;
+}
+
+.menu-item-price {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--navy);
+}
+
+.menu-item-description {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* ========================================
+   PROCESS/TIMELINE SECTION
+   ======================================== */
+.process-section {
+    background-color: var(--white);
+    position: relative;
+}
+
+.process-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.process-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+    position: relative;
+}
+
+/* Dashed line connecting items */
+.process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 150px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    border-top: 2px dashed var(--gray-light);
+    z-index: 0;
+}
+
+.process-item {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.process-image {
+    position: relative;
+    display: inline-block;
+    background: var(--white);
+    padding: 8px;
+    box-shadow: var(--shadow-polaroid);
+    margin-bottom: var(--space-lg);
+    transform: rotate(-3deg);
+}
+
+.process-item:nth-child(2) .process-image {
+    transform: rotate(2deg);
+}
+
+.process-item:nth-child(3) .process-image {
+    transform: rotate(-2deg);
+}
+
+.process-item:nth-child(4) .process-image {
+    transform: rotate(4deg);
+}
+
+.process-image img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.process-year {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--gold);
+    color: var(--white);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.process-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-sm);
+}
+
+.process-item p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    font-weight: 300;
+    max-width: 200px;
+    margin: 0 auto;
+}
+
+/* Decorative elements */
+.process-decor {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    opacity: 0.3;
+}
+
+/* ========================================
+   GALLERY SECTION
+   ======================================== */
+.gallery-section {
+    background-color: var(--cream);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-date {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--gold);
+    color: var(--white);
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gallery-info {
+    padding: var(--space-lg);
+    text-align: center;
+    background-color: var(--white);
+}
+
+.gallery-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-sm);
+}
+
+.gallery-info p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-bottom: var(--space-md);
+}
+
+.gallery-arrow {
+    display: inline-block;
+    color: var(--black);
+    font-size: 1.25rem;
+    transition: transform var(--transition-medium);
+}
+
+.gallery-item:hover .gallery-arrow {
+    transform: translateX(5px);
+}
+
+/* Lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: var(--white);
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+    line-height: 1;
+}
+
+.lightbox-close:hover {
+    color: var(--gold);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--white);
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: var(--space-lg);
+    transition: color var(--transition-fast);
+}
+
+.lightbox-nav:hover {
+    color: var(--gold);
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+/* ========================================
+   CONTACT SECTION
+   ======================================== */
+.contact-section {
+    background-color: var(--white);
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
+}
+
+.contact-card {
+    text-align: center;
+    padding: var(--space-xl);
+}
+
+.contact-card .icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: var(--space-lg);
+}
+
+.contact-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+}
+
+.contact-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.contact-card a {
+    color: var(--gold);
+    transition: color var(--transition-fast);
+}
+
+.contact-card a:hover {
+    color: var(--navy);
+}
+
+/* ========================================
+   FOOTER - Panadería Style
+   ======================================== */
+.footer {
+    background-color: var(--cream-dark);
+    padding: var(--space-xxl) var(--space-lg) var(--space-lg);
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--space-xl);
+}
+
+.footer-brand h3 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--navy);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-md);
+}
+
+.footer-brand p {
+    color: var(--gray);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 300px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.footer-socials a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gray-light);
+    border-radius: 50%;
+    color: var(--gray);
+    font-size: 1rem;
+    transition: all var(--transition-medium);
+}
+
+.footer-socials a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.footer-column h4 {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-lg);
+}
+
+.footer-column ul li {
+    margin-bottom: var(--space-sm);
+}
+
+.footer-column ul li a {
+    color: var(--gray);
+    font-weight: 300;
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+.footer-column ul li a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.footer-bottom p {
+    color: var(--gray);
+    font-size: 0.85rem;
+    font-weight: 300;
+}
+
+.footer-legal {
+    display: flex;
+    gap: var(--space-lg);
+}
+
+.footer-legal a {
+    color: var(--gray);
+    font-size: 0.85rem;
+    font-weight: 300;
+    transition: color var(--transition-fast);
+}
+
+.footer-legal a:hover {
+    color: var(--gold);
+}
+
+/* ========================================
+   COOKIE CONSENT - Panadería Style
+   ======================================== */
+.cookie-consent {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--white);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+    z-index: 1500;
+    transform: translateY(100%);
+    transition: transform var(--transition-medium);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cookie-consent.show {
+    transform: translateY(0);
+}
+
+.cookie-consent p {
+    flex: 1;
+    font-size: 0.9rem;
+    color: var(--gray);
+    font-weight: 300;
+}
+
+.cookie-consent p a {
+    color: var(--gold);
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.cookie-buttons button {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all var(--transition-fast);
+}
+
+.cookie-accept {
+    background-color: var(--gold);
+    color: var(--white);
+    border: 2px solid var(--gold);
+}
+
+.cookie-accept:hover {
+    background-color: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+.cookie-decline {
+    background-color: transparent;
+    color: var(--gray);
+    border: 1px solid var(--gray-light);
+}
+
+.cookie-decline:hover {
+    border-color: var(--gray);
+    color: var(--black);
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.menu-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.menu-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1200px) {
+    .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xxl);
+    }
+
+    .process-timeline::before {
+        display: none;
+    }
+}
+
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+    }
+
+    .about-images {
+        order: -1;
+    }
+
+    .menu-images {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .nav-center,
+    .nav-search,
+    .nav-cart .cart-icon {
+        display: none;
+    }
+
+    .nav-hamburger {
+        display: flex;
+    }
+
+    .mobile-menu {
+        display: flex;
+    }
+
+    .nav-container {
+        justify-content: space-between;
+    }
+
+    .nav-logo {
+        position: relative;
+        padding: 0;
+    }
+
+    .nav-logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cookie-consent {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .process-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: var(--space-xxl) var(--space-md);
+    }
+
+    .menu-images {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-images {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image-card:nth-child(2) {
+        margin-top: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-content .script-text {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: var(--space-sm) var(--space-lg);
+        font-size: 0.7rem;
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.text-center {
+    text-align: center;
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.text-navy {
+    color: var(--navy);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

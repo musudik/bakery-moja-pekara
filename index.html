@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Moja Pekara - Traditionelle Backkunst in München. Frische Brote, feine Gebäcke und süße Köstlichkeiten seit Generationen.">
+    <meta name="keywords"
+        content="Bäckerei München, Moja Pekara, Sauerteigbrot, Croissants, Gebäck, Traditionelle Backkunst">
+    <meta name="author" content="Moja Pekara">
+
+    <title>Moja Pekara | Traditionelle Backkunst in München</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navigation - Panadería Style -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Search Icon Left -->
+            <a href="#" class="nav-search">
+                <i class="fas fa-search"></i>
+            </a>
+
+            <!-- Center Navigation -->
+            <div class="nav-center">
+                <div class="nav-links-left">
+                    <a href="#home" class="active" data-translate="nav.home">Home</a>
+                    <a href="#about" data-translate="nav.about">Über Uns</a>
+                    <a href="#menu" data-translate="nav.menu">Speisekarte</a>
+                </div>
+
+                <a href="#home" class="nav-logo">
+                    <h1>MOJA PEKARA</h1>
+                    <span data-translate="nav.tagline">Bäckerei seit 2020</span>
+                </a>
+
+                <div class="nav-links-right">
+                    <a href="#gallery" data-translate="nav.gallery">Galerie</a>
+                    <a href="#contact" data-translate="nav.contact">Kontakt</a>
+                    <div class="lang-toggle">
+                        <button id="lang-de" class="active">DE</button>
+                        <button id="lang-en">EN</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Icon Right -->
+            <div class="nav-cart">
+                <a href="#contact" class="cart-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+            <!-- Mobile Logo -->
+            <a href="#home" class="nav-logo mobile-only" style="display: none;">
+                <h1>MOJA PEKARA</h1>
+            </a>
+
+            <!-- Mobile Hamburger -->
+            <div class="nav-hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" data-translate="nav.home">Home</a>
+        <a href="#about" data-translate="nav.about">Über Uns</a>
+        <a href="#menu" data-translate="nav.menu">Speisekarte</a>
+        <a href="#gallery" data-translate="nav.gallery">Galerie</a>
+        <a href="#contact" data-translate="nav.contact">Kontakt</a>
+        <div class="lang-toggle" style="margin-top: 2rem;">
+            <button class="mobile-lang-de active">DE</button>
+            <button class="mobile-lang-en">EN</button>
+        </div>
+    </div>
+
+    <!-- Hero Section - Panadería Style -->
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="hero-slide active">
+                <img src="images/6.jpg" alt="Fresh baked bread">
+            </div>
+            <div class="hero-slide">
+                <img src="images/7.jpg" alt="Artisan pastries">
+            </div>
+            <div class="hero-slide">
+                <img src="images/8.jpg" alt="Golden croissants">
+            </div>
+            <div class="hero-slide">
+                <img src="images/9.jpg" alt="Traditional baking">
+            </div>
+            <div class="hero-slide">
+                <img src="images/10.jpg" alt="Fresh from the oven">
+            </div>
+            <div class="hero-slide">
+                <img src="images/11.jpg" alt="Bakery interior">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <!-- Wheat decoration -->
+            <div class="hero-decoration">
+                <svg viewBox="0 0 60 40" fill="currentColor">
+                    <path
+                        d="M30 0 L32 8 L30 6 L28 8 Z M30 6 L34 14 L30 11 L26 14 Z M30 11 L36 20 L30 16 L24 20 Z M30 16 L38 26 L30 21 L22 26 Z M30 21 L40 32 L30 26 L20 32 Z M30 26 L30 40" />
+                </svg>
+            </div>
+            <h1 data-translate="hero.title">BAKERS DELIGHT</h1>
+            <p class="script-text" data-translate="hero.subtitle">Happy Bakers</p>
+        </div>
+        <div class="hero-indicators">
+            <span class="hero-indicator active" data-slide="0"></span>
+            <span class="hero-indicator" data-slide="1"></span>
+            <span class="hero-indicator" data-slide="2"></span>
+            <span class="hero-indicator" data-slide="3"></span>
+            <span class="hero-indicator" data-slide="4"></span>
+            <span class="hero-indicator" data-slide="5"></span>
+        </div>
+        <div class="hero-arrows">
+            <span class="hero-arrow" id="heroNext"><i class="fas fa-chevron-right"></i></span>
+        </div>
+    </section>
+
+    <!-- About Section - Panadería Style -->
+    <section class="section about-section section-white" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2 data-translate="about.title">Traditional Recipes<br>Made Modern.</h2>
+                <p>
+                    <span data-translate="about.text1">Willkommen bei Moja Pekara – Ihrer traditionellen Bäckerei im
+                        Herzen von München. Seit</span>
+                    <span class="highlight" data-translate="about.highlight">Generationen</span>
+                    <span data-translate="about.text2">verbinden wir bewährte Handwerkskunst mit der Leidenschaft für
+                        hochwertiges Backen.</span>
+                </p>
+                <p data-translate="about.text3">Unser Sauerteig reift langsam und natürlich, unsere Zutaten stammen aus
+                    der Region.</p>
+                <a href="#menu" class="btn btn-dark" data-translate="about.cta">Mehr erfahren</a>
+            </div>
+            <div class="about-images">
+                <div class="about-image-card">
+                    <img src="images/12.jpg" alt="Fresh bread">
+                    <span class="image-caption">World's<br><em>greatest</em><br>Baker</span>
+                </div>
+                <div class="about-image-card">
+                    <img src="images/13.jpg" alt="Baker at work">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section - Panadería Style -->
+    <section class="section menu-section section-cream" id="menu">
+        <div class="menu-container">
+            <div class="section-header">
+                <h2 data-translate="menu.title">Delicious Food</h2>
+            </div>
+
+            <!-- Menu Images Strip -->
+            <div class="menu-images">
+                <div class="menu-image">
+                    <img src="images/14.jpg" alt="Artisan bread">
+                </div>
+                <div class="menu-image">
+                    <img src="images/15.jpg" alt="Croissants">
+                </div>
+                <div class="menu-image">
+                    <img src="images/16.jpg" alt="Dough making">
+                </div>
+                <div class="menu-image">
+                    <img src="images/17.jpg" alt="Cookies">
+                </div>
+            </div>
+
+            <!-- Menu Items Grid -->
+            <div class="menu-grid" id="bread">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.bread1">Bauernbrot</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€4,50</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.bread1desc">Knuspriges Sauerteigbrot mit
+                        Kümmel</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.pastry1">Buttercroissant</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€2,20</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.pastry1desc">Feinste französische Butter,
+                        blättrig gebacken</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.bread2">Roggenvollkorn</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€4,20</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.bread2desc">100% Vollkornroggen mit
+                        Sonnenblumenkernen</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.pastry2">Schokoladencroissant</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€2,80</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.pastry2desc">Mit belgischer
+                        Zartbitterschokolade</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.bread3">Laugenbrezel</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€1,50</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.bread3desc">Bayerische Tradition, knusprig
+                        und saftig</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name" data-translate="menu.pastry3">Apfeltasche</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">€2,50</span>
+                    </div>
+                    <span class="menu-item-description" data-translate="menu.pastry3desc">Mit frischen Äpfeln und
+                        Zimt</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process/Timeline Section - Panadería Style -->
+    <section class="section process-section section-white" id="process">
+        <div class="process-container">
+            <div class="section-header">
+                <h2 data-translate="process.title">Our Process</h2>
+                <p data-translate="process.subtitle">Von der Familie für die Familie, seit über einem Jahrhundert.</p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-item">
+                    <div class="process-image">
+                        <img src="images/18.jpg" alt="Family bakery">
+                        <span class="process-year">2010</span>
+                    </div>
+                    <h3 data-translate="process.step1">Familienbetrieb</h3>
+                    <p data-translate="process.step1desc">Gegründet aus Liebe zum Handwerk.</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-image">
+                        <img src="images/19.jpg" alt="Baker passion">
+                        <span class="process-year">2015</span>
+                    </div>
+                    <h3 data-translate="process.step2">Leidenschaft</h3>
+                    <p data-translate="process.step2desc">Jedes Brot wird mit Liebe gebacken.</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-image">
+                        <img src="images/20.jpg" alt="Coffee service">
+                        <span class="process-year">2018</span>
+                    </div>
+                    <h3 data-translate="process.step3">Café Eröffnung</h3>
+                    <p data-translate="process.step3desc">Kaffee und Gebäck zum Genießen.</p>
+                </div>
+                <div class="process-item">
+                    <div class="process-image">
+                        <img src="images/21.jpg" alt="Delivery">
+                        <span class="process-year">2024</span>
+                    </div>
+                    <h3 data-translate="process.step4">Lieferung</h3>
+                    <p data-translate="process.step4desc">Frisch zu Ihnen nach Hause.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section - Blog/Posts Style -->
+    <section class="section gallery-section section-cream" id="gallery">
+        <div class="section-header">
+            <h2 data-translate="gallery.title">Latest Posts</h2>
+            <p data-translate="gallery.subtitle">Einblicke in unsere Backstube und aktuelle Neuigkeiten.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" data-index="0">
+                <img src="images/22.jpg" alt="Bakery life">
+                <span class="gallery-date">März 18, 2024</span>
+                <div class="gallery-info">
+                    <h3 data-translate="gallery.post1">Backen macht glücklich</h3>
+                    <p data-translate="gallery.post1desc">Ein Tag in unserer Backstube mit Meister Thomas.</p>
+                    <span class="gallery-arrow">→</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="images/23.jpg" alt="Breads and pastries">
+                <span class="gallery-date">März 15, 2024</span>
+                <div class="gallery-info">
+                    <h3 data-translate="gallery.post2">Brote & Gebäck</h3>
+                    <p data-translate="gallery.post2desc">Die Kunst des perfekten Sauerteigs.</p>
+                    <span class="gallery-arrow">→</span>
+                </div>
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="images/24.jpg" alt="Our team">
+                <span class="gallery-date">März 10, 2024</span>
+                <div class="gallery-info">
+                    <h3 data-translate="gallery.post3">Unser Team</h3>
+                    <p data-translate="gallery.post3desc">Die Menschen hinter Moja Pekara.</p>
+                    <span class="gallery-arrow">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section section-white" id="contact">
+        <div class="section-header">
+            <h2 data-translate="contact.title">Besuchen Sie Uns</h2>
+            <p data-translate="contact.subtitle">Wir freuen uns auf Ihren Besuch in unserer Bäckerei.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-card">
+                <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3 data-translate="contact.location">Standort</h3>
+                <p>Bodenseestr. 6<br>81241 München</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Bodenseestr.+6,+81241+München" target="_blank"
+                    data-translate="contact.directions">Wegbeschreibung →</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon"><i class="fas fa-clock"></i></div>
+                <h3 data-translate="contact.hours">Öffnungszeiten</h3>
+                <p>
+                    <span data-translate="contact.weekdays">Mo – Fr: 6:00 – 19:00</span><br>
+                    <span data-translate="contact.saturday">Sa: 6:00 – 16:00</span><br>
+                    <span data-translate="contact.sunday">So: Geschlossen</span>
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                <h3 data-translate="contact.phone">Kontakt</h3>
+                <p>
+                    <a href="tel:+4989XXXXXXXX">+49 89 XXX XXXXX</a><br>
+                    <a href="mailto:info@mojapekara.de">info@mojapekara.de</a>
+                </p>
+                <a href="https://wa.me/4989XXXXXXXX" target="_blank"
+                    style="display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; color: #C9A86C;">
+                    <i class="fab fa-whatsapp"></i> <span data-translate="contact.preorder">Vorbestellen</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>MOJA PEKARA</h3>
+                <p data-translate="footer.tagline">Traditionelle Backkunst in München – Seit Generationen backen wir mit
+                    Leidenschaft für Sie.</p>
+                <div class="footer-socials">
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/4989XXXXXXXX" target="_blank" aria-label="WhatsApp"><i
+                            class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-translate="footer.quicklinks">Schnellzugriff</h4>
+                <ul>
+                    <li><a href="#home" data-translate="nav.home">Home</a></li>
+                    <li><a href="#about" data-translate="nav.about">Über Uns</a></li>
+                    <li><a href="#menu" data-translate="nav.menu">Speisekarte</a></li>
+                    <li><a href="#gallery" data-translate="nav.gallery">Galerie</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-translate="footer.specialties">Spezialitäten</h4>
+                <ul>
+                    <li><a href="#menu">Bauernbrot</a></li>
+                    <li><a href="#menu">Buttercroissant</a></li>
+                    <li><a href="#menu">Laugenbrezel</a></li>
+                    <li><a href="#menu">Baklava</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4 data-translate="footer.contact">Kontakt</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Bodenseestr. 6, München</li>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+4989XXXXXXXX">+49 89 XXX XXXXX</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@mojapekara.de">info@mojapekara.de</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Moja Pekara. <span data-translate="footer.rights">Alle Rechte vorbehalten.</span></p>
+            <div class="footer-legal">
+                <a href="impressum.html" data-translate="footer.impressum">Impressum</a>
+                <a href="datenschutz.html" data-translate="footer.privacy">Datenschutz</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <span class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></span>
+        <span class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></span>
+        <div class="lightbox-content">
+            <img src="" alt="Gallery image" id="lightboxImage">
+        </div>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookieConsent">
+        <p data-translate="cookie.text">
+            Wir verwenden Cookies, um Ihnen das beste Erlebnis auf unserer Website zu bieten.
+            <a href="datenschutz.html" data-translate="cookie.link">Mehr erfahren</a>
+        </p>
+        <div class="cookie-buttons">
+            <button class="cookie-accept" id="cookieAccept" data-translate="cookie.accept">Akzeptieren</button>
+            <button class="cookie-decline" id="cookieDecline" data-translate="cookie.decline">Ablehnen</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
